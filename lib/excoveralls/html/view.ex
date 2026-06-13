@@ -2,8 +2,6 @@ defmodule ExCoveralls.Html.View do
   @moduledoc """
   Conveniences for generating HTML.
   """
-  require EEx
-  require ExCoveralls.Html.Safe
 
   alias ExCoveralls.Html.Safe
 

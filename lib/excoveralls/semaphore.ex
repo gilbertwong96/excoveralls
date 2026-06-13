@@ -45,10 +45,8 @@ defmodule ExCoveralls.Semaphore do
   end
 
   defp get_message! do
-    case System.cmd("git", ["log", "-1", "--pretty=format:%s"]) do
-      {message, _} -> message
-      _ -> "[no commit message]"
-    end
+    {message, _} = System.cmd("git", ["log", "-1", "--pretty=format:%s"])
+    message
   end
 
   defp get_sha do

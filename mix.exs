@@ -13,15 +13,19 @@ defmodule ExCoveralls.Mixfile do
       docs: docs(),
       description: description(),
       package: package(),
-      test_coverage: [tool: ExCoveralls],
-      preferred_cli_env:
-        cli_env_for(:test, [
-          "coveralls",
-          "coveralls.detail",
-          "coveralls.html",
-          "coveralls.json",
-          "coveralls.post"
-        ])
+      test_coverage: [tool: ExCoveralls]
+    ]
+  end
+
+  def cli do
+    [
+      preferred_envs: cli_env_for(:test, [
+        "coveralls",
+        "coveralls.detail",
+        "coveralls.html",
+        "coveralls.json",
+        "coveralls.post"
+      ])
     ]
   end
 

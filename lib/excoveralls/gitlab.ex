@@ -51,10 +51,8 @@ defmodule ExCoveralls.Gitlab do
   end
 
   defp get_committer do
-    case System.cmd("git", ["log", "-1", "--format=%an"]) do
-      {committer, _} -> String.trim(committer)
-      _ -> "[no committer name]"
-    end
+    {committer, _} = System.cmd("git", ["log", "-1", "--format=%an"])
+    String.trim(committer)
   end
 
   defp get_sha do
